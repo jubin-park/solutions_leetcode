@@ -1,24 +1,19 @@
 class Solution {
 public:
     vector<int> twoSum(vector<int>& nums, int target) {
-        
-        vector<int> answers;
-        
-        for (int i = 0; i < nums.size() - 1; ++i)
-        {
-            for (int j = i + 1; j < nums.size(); ++j)
-            {
-                if (target == nums[i] + nums[j])
-                {
-                    answers.push_back(i);
-                    answers.push_back(j);
-                    
-                    goto lb_exit;
+        vector<int> pair;
+        pair.reserve(nums.size());
+
+        for (int x = 0; x < nums.size() - 1; ++x) {
+            for (int y = x + 1; y < nums.size(); ++y) {
+                if (nums[x] + nums[y] == target) {
+                    pair.push_back(x);
+                    pair.push_back(y);
+                    break;
                 }
             }
         }
-        
-lb_exit:
-        return answers;
+
+        return pair;
     }
 };
